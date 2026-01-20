@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Perception Gap Simulator</h1>
+
+<a class="btn btn-primary mb-3" href="/create">Create New Event</a>
+
+{% for event in events %}
+<div class="card">
+  <h4>{{ event.title }}</h4>
+  <p>{{ event.description }}</p>
+  <a class="btn btn-sm btn-secondary" href="/event/{{ event.id }}">View Details</a>
+</div>
+{% else %}
+<p>No events yet.</p>
+{% endfor %}
+
+{% endblock %}

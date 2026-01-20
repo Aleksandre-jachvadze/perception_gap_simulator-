@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<a class="btn btn-secondary mb-3" href="/">Back</a>
+
+<h2>{{ event.title }}</h2>
+<p>{{ event.description }}</p>
+
+<h4>Perception Gap: {{ analysis.gap }}</h4>
+
+<canvas id="chart" height="200"></canvas>
+
+<h3 class="mt-4">Perceptions</h3>
+{% if perceptions %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Role</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in perceptions %}
+    <tr>
+      <td>{{ p.role.name }}</td>
+      <td>{{ p.score }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No perceptions recorded yet.</p>
+{% endif %}
+
+<script>
+const data = {{ analysis.scores | tojson }};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/charts.js"></script>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+h2, h4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 900px;
+}
+
+.navbar {
+    margin-bottom: 30px;
+}
+
+.card {
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+button {
+    cursor: pointer;
+}
